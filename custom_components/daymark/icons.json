@@ -1,0 +1,11 @@
+{
+  "entity": {
+    "calendar": { "moments": { "default": "mdi:calendar-heart" } },
+    "image": { "next_picture": { "default": "mdi:image-text" } },
+    "sensor": {
+      "days_left": { "default": "mdi:timer-sand" },
+      "next_moment": { "default": "mdi:calendar-clock" },
+      "next_title": { "default": "mdi:format-title" }
+    }
+  }
+}

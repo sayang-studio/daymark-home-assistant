@@ -1,0 +1,61 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Daymark",
+        "description": "Make a read-only token in Daymark under Your account → Access tokens. Home Assistant shows the decks its person is a member of.",
+        "data": {
+          "url": "Server address",
+          "token": "Access token"
+        },
+        "data_description": {
+          "url": "Such as https://daymark.example.com. Plain http only works on your own network.",
+          "token": "Starts with dmk_. Read-only is enough."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Daymark needs a new token",
+        "description": "The token for {server} has run out or was revoked. Make a new read-only one under Your account → Access tokens.",
+        "data": {
+          "token": "Access token"
+        },
+        "data_description": {
+          "token": "Starts with dmk_. Read-only is enough."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "No working Daymark answers at this address.",
+      "invalid_auth": "Daymark doesn’t accept this token. It may have run out or been revoked.",
+      "invalid_url": "That isn’t an address. Try one like https://daymark.example.com.",
+      "needs_https": "Use an address that starts with https://. Plain http would show your token to others outside your own network."
+    },
+    "abort": {
+      "already_configured": "This server is already added with this token.",
+      "reauth_successful": "The new token works."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Daymark",
+        "data": {
+          "interval": "Minutes between updates"
+        }
+      }
+    }
+  },
+  "entity": {
+    "calendar": {
+      "moments": { "name": "Moments" }
+    },
+    "image": {
+      "next_picture": { "name": "Next picture" }
+    },
+    "sensor": {
+      "days_left": { "name": "Days left" },
+      "next_moment": { "name": "Next moment" },
+      "next_title": { "name": "Next title" }
+    }
+  }
+}

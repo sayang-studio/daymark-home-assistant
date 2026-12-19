@@ -1,0 +1,218 @@
+[
+  {
+    "id": "016798bb-6685-46c2-80f2-f7896b06bf91",
+    "name": "A week in Lisbon",
+    "slug": null,
+    "enabled": true,
+    "showOnDashboard": true,
+    "access": "link",
+    "discoverable": false,
+    "hasPassword": false,
+    "order": "chronological",
+    "afterDay": "keep",
+    "kioskSeconds": 60,
+    "theme": {
+      "preset": "summer"
+    },
+    "version": 2,
+    "images": [],
+    "events": [
+      {
+        "id": "802fd817-ff6e-4e21-a338-d956521cbf85",
+        "localDateTime": "2026-12-31T07:40",
+        "timeZone": "Europe/Copenhagen",
+        "eyebrow": "Off we go",
+        "headline": "Wheels up",
+        "arrivalText": "We’re on our way",
+        "visible": true,
+        "images": [
+          {
+            "id": "6631d984-5f3d-4890-a9b6-c9c0baf445cb",
+            "source": {
+              "kind": "upload",
+              "key": "uploads/2553bee8-2c5c-4364-a5a4-e9dce403467a/e2fba647-2dbc-4e57-b148-f2ee24979fe5"
+            }
+          }
+        ],
+        "version": 4
+      },
+      {
+        "id": "7a716906-596d-4b79-be18-cdc151ab26dc",
+        "localDateTime": "2027-01-01T17:20",
+        "timeZone": "Europe/Lisbon",
+        "eyebrow": "Day two",
+        "headline": "Sunset at the miradouro",
+        "visible": true,
+        "images": [],
+        "version": 1
+      },
+      {
+        "id": "d452cf3a-66d4-40a9-9712-b7fdbb5e7809",
+        "localDateTime": "2027-01-07T21:05",
+        "timeZone": "Europe/Copenhagen",
+        "headline": "Home again, with sand in every shoe",
+        "visible": true,
+        "images": [],
+        "version": 1
+      },
+      {
+        "id": "de305b8a-a2fd-4e59-947e-2b8e8bcb3f19",
+        "localDateTime": "2027-01-03T19:00",
+        "timeZone": "Europe/Lisbon",
+        "reveal": {
+          "localDateTime": "2027-01-02T09:00",
+          "timeZone": "Europe/Lisbon"
+        },
+        "headline": "Dinner on a boat",
+        "visible": true,
+        "images": [],
+        "version": 1
+      },
+      {
+        "id": "89801f9c-49c8-40dd-a2c9-ddf3dd4d2156",
+        "localDateTime": "2026-12-30T18:00",
+        "timeZone": "Europe/Lisbon",
+        "headline": "Pack the bags",
+        "visible": false,
+        "images": [],
+        "version": 1
+      }
+    ],
+    "membership": {
+      "role": "owner",
+      "sharedBy": null,
+      "members": 1
+    }
+  },
+  {
+    "id": "6e272d96-3980-4e71-ad99-2af6ca3bd455",
+    "name": "Family",
+    "slug": null,
+    "enabled": true,
+    "showOnDashboard": true,
+    "access": "link",
+    "discoverable": false,
+    "hasPassword": false,
+    "order": "chronological",
+    "afterDay": "keep",
+    "kioskSeconds": 60,
+    "theme": {},
+    "version": 2,
+    "images": [],
+    "events": [
+      {
+        "id": "d73340c8-4d26-4300-8656-f22ebd6f52b6",
+        "localDateTime": "1990-01-20T09:00",
+        "timeZone": "Europe/Copenhagen",
+        "repeat": {
+          "every": "year",
+          "startYear": 1990
+        },
+        "eyebrow": "Birthday",
+        "headline": "Signe turns {years}",
+        "visible": true,
+        "images": [],
+        "version": 1
+      },
+      {
+        "id": "a22adc65-87d9-49aa-a854-cd0320b146d9",
+        "localDateTime": "2027-01-18T12:00",
+        "timeZone": "Europe/Copenhagen",
+        "headline": "Picnic",
+        "visible": true,
+        "images": [],
+        "version": 1
+      },
+      {
+        "id": "e7bcae69-40db-49b9-8d0a-d8761af22a10",
+        "localDateTime": "2027-01-01T00:00",
+        "timeZone": "Europe/Copenhagen",
+        "repeat": {
+          "every": "year"
+        },
+        "headline": "New Year",
+        "visible": true,
+        "images": [],
+        "version": 1
+      }
+    ],
+    "membership": {
+      "role": "owner",
+      "sharedBy": null,
+      "members": 1
+    }
+  },
+  {
+    "id": "e1720a37-c44a-408a-9c98-424e6c45e22d",
+    "name": "Ida’s birthday",
+    "slug": null,
+    "enabled": true,
+    "showOnDashboard": true,
+    "access": "private",
+    "discoverable": false,
+    "hasPassword": false,
+    "order": "chronological",
+    "afterDay": "keep",
+    "kioskSeconds": 60,
+    "theme": {
+      "preset": "party"
+    },
+    "version": 1,
+    "images": [],
+    "events": [
+      {
+        "id": "69d2431b-3e7f-4edc-8f25-1eaaa7d79309",
+        "localDateTime": "1997-01-28T08:00",
+        "timeZone": "Europe/Copenhagen",
+        "repeat": {
+          "every": "year",
+          "startYear": 1997
+        },
+        "eyebrow": "The big day",
+        "headline": "Ida turns {years}",
+        "arrivalText": "Happy birthday, Ida",
+        "visible": true,
+        "images": [],
+        "version": 1
+      },
+      {
+        "id": "34c13efd-b024-43a9-96ef-65b47f222ee5",
+        "localDateTime": "2027-01-30T19:00",
+        "timeZone": "Europe/Copenhagen",
+        "eyebrow": "Saturday · bring your dancing shoes",
+        "headline": "The party",
+        "arrivalText": "Let’s celebrate",
+        "visible": true,
+        "images": [],
+        "version": 1
+      }
+    ],
+    "membership": {
+      "role": "owner",
+      "sharedBy": null,
+      "members": 1
+    }
+  },
+  {
+    "id": "140e063c-f037-4e2a-abef-9bc501284b66",
+    "name": "Some day",
+    "slug": null,
+    "enabled": true,
+    "showOnDashboard": true,
+    "access": "private",
+    "discoverable": false,
+    "hasPassword": false,
+    "order": "chronological",
+    "afterDay": "keep",
+    "kioskSeconds": 60,
+    "theme": {},
+    "version": 1,
+    "images": [],
+    "events": [],
+    "membership": {
+      "role": "owner",
+      "sharedBy": null,
+      "members": 1
+    }
+  }
+]
