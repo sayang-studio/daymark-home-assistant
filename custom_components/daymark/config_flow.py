@@ -37,6 +37,8 @@ from .coordinator import DaymarkConfigEntry
 
 TOKEN = TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD))
 SERVER = vol.Schema({vol.Required(CONF_URL): TextSelector(), vol.Required(CONF_TOKEN): TOKEN})
+# Home Assistant allows no addresses in the translations themselves.
+EXAMPLE = "https://daymark.example.com"
 NEW_TOKEN = vol.Schema({vol.Required(CONF_TOKEN): TOKEN})
 
 
@@ -82,6 +84,7 @@ class DaymarkConfigFlow(ConfigFlow, domain=DOMAIN):
             data_schema=self.add_suggested_values_to_schema(
                 SERVER, {CONF_URL: (user_input or {}).get(CONF_URL, "https://daymark.fobr.dk")}
             ),
+            description_placeholders={"example": EXAMPLE},
             errors=errors,
         )
 

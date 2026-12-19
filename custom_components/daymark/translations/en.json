@@ -9,7 +9,7 @@
           "token": "Access token"
         },
         "data_description": {
-          "url": "Such as https://daymark.example.com. Plain http only works on your own network.",
+          "url": "Such as {example}. Plain http only works on your own network.",
           "token": "Starts with dmk_. Read-only is enough."
         }
       },
@@ -27,8 +27,8 @@
     "error": {
       "cannot_connect": "No working Daymark answers at this address.",
       "invalid_auth": "Daymark doesn’t accept this token. It may have run out or been revoked.",
-      "invalid_url": "That isn’t an address. Try one like https://daymark.example.com.",
-      "needs_https": "Use an address that starts with https://. Plain http would show your token to others outside your own network."
+      "invalid_url": "That isn’t an address. Try one like {example}.",
+      "needs_https": "Use an https address. Plain http would show your token to others outside your own network."
     },
     "abort": {
       "already_configured": "This server is already added with this token.",
