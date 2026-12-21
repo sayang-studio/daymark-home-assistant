@@ -24,13 +24,14 @@ do past moments in a deck that hides them.
 
 You need Home Assistant 2026.10 or later.
 
-1. In HACS choose **⋮ → Custom repositories**, add
-   `https://github.com/sayang-studio/daymark-home-assistant` as an **Integration**, then download
-   **Daymark**. Without HACS, copy `custom_components/daymark` into your `config/custom_components`.
-2. Restart Home Assistant.
-3. In Daymark, open **Your account → Access tokens** and make a **read-only** token. Copy it: it is
+1. From Home Assistant 2026.11, open **Settings → Marketplace → Add from link** and enter
+   `https://github.com/sayang-studio/daymark-home-assistant`; then find **Daymark** there and choose
+   **Install**. In 2026.10, do it in HACS: **⋮ → Custom repositories**, type **Integration**, then
+   download it and restart Home Assistant. Or copy `custom_components/daymark` into your
+   `config/custom_components` and restart.
+2. In Daymark, open **Your account → Access tokens** and make a **read-only** token. Copy it: it is
    shown once.
-4. In Home Assistant choose **Settings → Devices & services → Add integration → Daymark** and enter
+3. In Home Assistant choose **Settings → Devices & services → Add integration → Daymark** and enter
    the server's address and the token.
 
 Plain `http://` is accepted only for addresses on your own network. Daymark is asked every 15
