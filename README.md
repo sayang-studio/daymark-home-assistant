@@ -107,6 +107,19 @@ show_state: false
 show_name: false
 ```
 
+The sensors follow the next moment only; the calendar has them all. For the whole deck as Daymark
+shows it, with its photographs and a countdown for every moment, open the deck's kiosk link,
+`/d/<deck>?kiosk` (Share and access → On a TV or a wall), in the browser of the tablet or TV
+itself. It can't go in a Webpage card: Daymark lets other sites frame only its embedded
+countdowns. One of those, for a moment of a deck shared by link, does fit in a card (the address
+is in the share dialog: choose the moment, then Share as → Embed on a website):
+
+```yaml
+type: iframe
+url: https://daymark.example.com/e/lisbon/<moment id>?size=square
+aspect_ratio: 100%
+```
+
 ## Privacy
 
 Home Assistant sends the token to the address you entered and nowhere else, and follows no
