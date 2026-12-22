@@ -108,16 +108,15 @@ show_name: false
 ```
 
 The sensors follow the next moment only; the calendar has them all. For the whole deck as Daymark
-shows it, with its photographs and a countdown for every moment, open the deck's kiosk link,
-`/d/<deck>?kiosk` (Share and access → On a TV or a wall), in the browser of the tablet or TV
-itself. It can't go in a Webpage card: Daymark lets other sites frame only its embedded
-countdowns. One of those, for a moment of a deck shared by link, does fit in a card (the address
-is in the share dialog: choose the moment, then Share as → Embed on a website):
+shows it, with its photographs and a countdown for every moment, put the deck's kiosk link
+(Share and access → On a TV or a wall) in a Webpage card. This works for a deck shared by link;
+Daymark keeps a private or password deck out of other sites' frames, so open its kiosk link in the
+tablet's or TV's own browser instead.
 
 ```yaml
 type: iframe
-url: https://daymark.example.com/e/lisbon/<moment id>?size=square
-aspect_ratio: 100%
+url: https://daymark.example.com/d/lisbon?kiosk
+aspect_ratio: 56%
 ```
 
 ## Privacy
