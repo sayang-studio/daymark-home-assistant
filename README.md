@@ -20,6 +20,10 @@ With nothing to come, the sensors are unknown. A surprise is called “A surpris
 revealed, and is in the calendar only after that. Hidden moments and archived decks stay out, and so
 do past moments in a deck that hides them.
 
+Daymark is asked every 15 minutes (or as often as **Configure** says), and also just after a
+moment and after midnight. A request that gets no answer is asked again after 10 seconds; only
+when that fails too do the entities become unavailable, and the next try comes 2 minutes later.
+
 ## Install
 
 You need Home Assistant 2026.10 or later.

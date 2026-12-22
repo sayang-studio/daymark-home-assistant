@@ -20,6 +20,10 @@ class DaymarkAuthError(DaymarkError):
     """The token is wrong, revoked or has run out."""
 
 
+class DaymarkUnreachableError(DaymarkError):
+    """The request got no answer, or the server failed: worth asking again soon."""
+
+
 class DaymarkMissingError(DaymarkError):
     """The deck is gone, or isn't the token's any more."""
 
@@ -93,6 +97,8 @@ class DaymarkClient:
             raise DaymarkAuthError("The server doesn't accept the token")
         if response.status == 404:
             raise DaymarkMissingError("Not found")
+        if response.status >= 500:
+            raise DaymarkUnreachableError(f"The server answered {response.status}")
         raise DaymarkError(f"The server answered {response.status}")
 
     async def _json(
@@ -101,7 +107,9 @@ class DaymarkClient:
         try:
             async with await self._get(path, params, auth=auth) as response:
                 return await response.json()
-        except (ClientError, TimeoutError, ValueError) as err:
+        except (ClientError, TimeoutError) as err:
+            raise DaymarkUnreachableError(f"Can't read {path}: {type(err).__name__}") from err
+        except ValueError as err:
             raise DaymarkError(f"Can't read {path}: {type(err).__name__}") from err
 
     async def check_server(self) -> None:

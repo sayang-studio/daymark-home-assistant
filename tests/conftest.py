@@ -1,6 +1,7 @@
 """A Daymark answering from recorded files, and an entry set up against it."""
 
 from collections.abc import Callable
+from datetime import timedelta
 import json
 from pathlib import Path
 from typing import Any
@@ -9,6 +10,7 @@ import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
 
+from custom_components.daymark import coordinator
 from custom_components.daymark.const import DOMAIN
 from homeassistant.core import HomeAssistant
 
@@ -27,6 +29,12 @@ def recorded(name: str) -> Any:
 @pytest.fixture(autouse=True)
 def _custom_integrations(enable_custom_integrations: None) -> None:
     """Let Home Assistant load the integration from this folder."""
+
+
+@pytest.fixture(autouse=True)
+def _no_pause(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Ask again at once instead of after the pause before a second try."""
+    monkeypatch.setattr(coordinator, "RETRY_PAUSE", timedelta())
 
 
 @pytest.fixture
