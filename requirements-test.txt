@@ -1,3 +1,5 @@
 # Python 3.14. Brings the matching Home Assistant with it.
 pytest-homeassistant-custom-component==0.13.375
 ruff==0.17.8
+# The version this Home Assistant wants; pip otherwise takes a newer one its tests can't patch.
+habluetooth==7.1.2

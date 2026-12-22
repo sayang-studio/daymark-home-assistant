@@ -15,7 +15,13 @@ from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.util import dt as dt_util
 
-from .api import DaymarkAuthError, DaymarkClient, DaymarkError, DaymarkMissingError
+from .api import (
+    DaymarkAuthError,
+    DaymarkClient,
+    DaymarkError,
+    DaymarkMissingError,
+    DaymarkUnreachableError,
+)
 from .const import CONF_INTERVAL, DEFAULT_INTERVAL, DOMAIN
 from .moments import midnight_after
 
@@ -26,6 +32,10 @@ PARALLEL = 4
 # Asked this long after a moment or a midnight, and never sooner again than the second.
 JUST_AFTER = timedelta(seconds=5)
 SOONEST = timedelta(minutes=1)
+# A request lost on the way is asked once more after a pause before the entities go unavailable;
+# when that fails too, the next try comes sooner than the interval.
+RETRY_PAUSE = timedelta(seconds=10)
+AFTER_FAILURE = timedelta(minutes=2)
 
 type DaymarkConfigEntry = ConfigEntry[DaymarkCoordinator]
 
@@ -76,6 +86,23 @@ class DaymarkCoordinator(DataUpdateCoordinator[dict[str, DeckData]]):
         self.client = client
 
     async def _async_update_data(self) -> dict[str, DeckData]:
+        try:
+            try:
+                there = await self._read()
+            except DaymarkUnreachableError as err:
+                _LOGGER.debug("Asking again after %s", err)
+                await asyncio.sleep(RETRY_PAUSE.total_seconds())
+                there = await self._read()
+        except DaymarkAuthError as err:
+            raise ConfigEntryAuthFailed(str(err)) from err
+        except DaymarkError as err:
+            self.update_interval = min(AFTER_FAILURE, self._interval)
+            raise UpdateFailed(str(err)) from err
+        self.update_interval = until_change(there, dt_util.utcnow(), self._interval)
+        return {deck.id: deck for deck in there}
+
+    async def _read(self) -> list[DeckData]:
+        """Every deck that isn't archived, with its next moment."""
         limit = asyncio.Semaphore(PARALLEL)
 
         async def read(deck: dict[str, Any]) -> DeckData | None:
@@ -93,13 +120,5 @@ class DaymarkCoordinator(DataUpdateCoordinator[dict[str, DeckData]]):
                 hide_past=deck.get("afterDay") == "hide",
             )
 
-        try:
-            decks = [deck for deck in await self.client.decks() if not deck.get("archived")]
-            found = await asyncio.gather(*(read(deck) for deck in decks))
-        except DaymarkAuthError as err:
-            raise ConfigEntryAuthFailed(str(err)) from err
-        except DaymarkError as err:
-            raise UpdateFailed(str(err)) from err
-        there = [deck for deck in found if deck]
-        self.update_interval = until_change(there, dt_util.utcnow(), self._interval)
-        return {deck.id: deck for deck in there}
+        decks = [deck for deck in await self.client.decks() if not deck.get("archived")]
+        return [deck for deck in await asyncio.gather(*(read(deck) for deck in decks)) if deck]

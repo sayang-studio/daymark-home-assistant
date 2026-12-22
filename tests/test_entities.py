@@ -9,8 +9,12 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry, async_
 from pytest_homeassistant_custom_component.components.diagnostics import (
     get_diagnostics_for_config_entry,
 )
-from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
+from pytest_homeassistant_custom_component.test_util.aiohttp import (
+    AiohttpClientMocker,
+    AiohttpClientMockResponse,
+)
 from pytest_homeassistant_custom_component.typing import ClientSessionGenerator
+from yarl import URL
 
 from custom_components.daymark.const import DOMAIN
 from homeassistant.config_entries import ConfigEntryState
@@ -19,7 +23,7 @@ from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from homeassistant.setup import async_setup_component
 
-from .conftest import PNG, TOKEN, recorded
+from .conftest import PNG, SERVER, TOKEN, recorded
 
 LISBON = "a_week_in_lisbon"
 
@@ -135,10 +139,36 @@ async def test_a_server_that_is_away_and_comes_back(
     server(status=500)
     await later(hass, freezer)
     assert hass.states.get(f"sensor.{LISBON}_days_left").state == "unavailable"
+    # Asked again within minutes, not after the whole interval.
+    assert entry.runtime_data.update_interval == timedelta(minutes=2)
     # Nothing is thrown away while it can't be asked.
     assert len(dr.async_entries_for_config_entry(dr.async_get(hass), entry.entry_id)) == 4
     server()
     await later(hass, freezer)
+    assert hass.states.get(f"sensor.{LISBON}_days_left").state == "12"
+
+
+async def test_a_request_lost_on_the_way_is_asked_again(
+    hass: HomeAssistant,
+    entry: MockConfigEntry,
+    aioclient_mock: AiohttpClientMocker,
+    freezer: Any,
+) -> None:
+    asked = 0
+
+    async def lose_the_first(method: str, url: URL, data: Any) -> AiohttpClientMockResponse:
+        nonlocal asked
+        asked += 1
+        if asked == 1:
+            raise TimeoutError
+        return AiohttpClientMockResponse(method, url, json=recorded("decks"))
+
+    # Ahead of the recorded answer, which the mocker would otherwise find first.
+    aioclient_mock._mocks.insert(
+        0, AiohttpClientMockResponse("get", URL(f"{SERVER}/api/decks"), side_effect=lose_the_first)
+    )
+    await later(hass, freezer)
+    assert asked == 2
     assert hass.states.get(f"sensor.{LISBON}_days_left").state == "12"
 
 
